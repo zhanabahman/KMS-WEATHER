@@ -2,10 +2,10 @@
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061a31"><meta name="description" content="KMS Weather Channel — کەشوهەوای سلێمانی">
+<meta name="theme-color" content="#061a31"><meta name="description" content="Kurdistan Meteorologist Channel — کەشوهەوای سلێمانی">
 <link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="kms-logo.svg">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<title>KMS Weather Channel | کەشناسی کوردستان</title>
+<title>Kurdistan Meteorologist Channel | کەشناسی کوردستان</title>
 <style>
 :root{color-scheme:dark;--bg:#071526;--panel:#102943;--panel2:#0b2037;--line:#25445f;--muted:#a9bed1;--blue:#54bdf1;--cyan:#8ce2f5}
 *{box-sizing:border-box}body{margin:0;background:#071526;color:#f4f8fc;font-family:system-ui,"Noto Sans Arabic",sans-serif}a{color:#8bd8ff}
@@ -20,7 +20,7 @@ footer{border-top:1px solid #25445f;padding:20px 0;margin-top:25px;color:#a9bed1
 @media(max-width:650px){.hero{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.forecast{grid-template-columns:1fr}.head{align-items:flex-start}.brand img{width:58px;height:58px}.live{font-size:10px;padding:7px 9px}#map{height:330px}.current{min-height:150px}}
 </style></head>
 <body>
-<header><div class="head"><div class="brand"><img src="kms-logo.svg" alt="KMS emblem"><div><small>KURDISTAN METEOROLOGICAL SERVICE</small><h1>KMS Weather Channel</h1><p>کەناڵی کەشوهەوا • سلێمانی</p></div></div><span class="live">● داتای ئۆنلاین</span></div></header>
+<header><div class="head"><div class="brand"><img src="kms-logo.svg" alt="Kurdistan Meteorologist Channel emblem"><div><small>KURDISTAN METEOROLOGIST CHANNEL</small><h1>Kurdistan Meteorologist Channel</h1><p>کەناڵی کەشوهەوا • سلێمانی</p></div></div><span class="live">● داتای ئۆنلاین</span></div></header>
 <main class="wrap">
 <div class="bar"><div><div class="eyebrow">SLEMANI WEATHER CENTER</div><h2 class="section-title">بارودۆخی کەشوهەوای ئێستا</h2><div class="muted" id="updated">چاوەڕێی داتا...</div></div><button class="btn" id="refresh">نوێکردنەوە ↻</button></div>
 <section class="hero"><div class="panel current"><div><div class="eyebrow">ئێستا لە سلێمانی</div><div class="bigtemp" id="temp">--°</div><div class="condition" id="summary">داتا بار دەکرێت</div><div class="muted" id="feels">هەستی گەرمی: --°C</div></div><div class="weather-symbol" id="symbol">🌤️</div></div><div class="panel location-card"><div class="eyebrow">شوێنی چاودێری</div><strong>سلێمانی</strong><div class="muted">کوردستان • عێراق</div><div class="muted" id="condition" style="margin-top:13px">بارودۆخ: --</div></div></section>
@@ -35,7 +35,7 @@ footer{border-top:1px solid #25445f;padding:20px 0;margin-top:25px;color:#a9bed1
 <section id="alerts" class="alert"><div class="eyebrow">KMS WEATHER ALERTS</div><div class="level" id="alertLevel">چاوەڕێی داتا...</div><p class="muted" id="alertText">داتا بار دەکرێت.</p><p class="muted">ئەم ئاگادارکردنەوەیە ئەزموونییە و فەرمی نییە؛ سەوزبوونەوەش واتای نەبوونی مەترسی نییە.</p></section>
 <section class="radar-wrap"><div class="radar-head"><div><div class="eyebrow">KMS LIVE RADAR</div><h2 class="section-title">ڕاداری باران — سلێمانی</h2><div class="muted" id="radarTime">بارکردنی داتای ڕادار...</div></div><div class="radar-controls"><button id="prevFrame">◀ پێشوو</button><button id="playFrame" class="active">▶ پەخش</button><button id="nextFrame">دواتر ▶</button></div></div><div id="map" aria-label="نەخشەی ڕاداری باران"></div><div class="radar-foot">سەرچاوەی وێنەی ڕادار: <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> • نەخشە: OpenStreetMap. ئەم خزمەتگوزارییە تەنها وێنەکانی ڕابردووی ڕادار پیشان دەدات (نزیکەی ٢ کاتژمێر، بە هەنگاوی ١٠ خولەک). لە شوێنی بێ داتای ڕادار، نەخشەکە ڕەنگی باران پیشان نادات؛ ئەمە بە مانای نەبوونی باران نییە.</div></section>
 <h2 class="section-title">پێشبینی ٣ ڕۆژی داهاتوو</h2><section class="forecast" id="forecast"><div class="day">داتا بار دەکرێت...</div></section>
-<footer>© KMS Weather Channel — پڕۆژەیەکی کەشناسیی سەربەخۆ و کەسییە، نەک دامەزراوەی فەرمی حکومی و هیچ پەیوەندییەکی بە NOAA یان The Weather Channel نییە. داتای پێشبینی لە Open-Meteo وەردەگیرێت؛ ئەمە پێوانەی ڕاستەوخۆی ئامێرەکانی وێستگەکەت نییە.</footer>
+<footer>© Kurdistan Meteorologist Channel — پڕۆژەیەکی کەشناسیی سەربەخۆ و کەسییە، نەک دامەزراوەی فەرمی حکومی و هیچ پەیوەندییەکی بە NOAA یان The Weather Channel نییە. داتای پێشبینی لە Open-Meteo وەردەگیرێت؛ ئەمە پێوانەی ڕاستەوخۆی ئامێرەکانی وێستگەکەت نییە.</footer>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -48,7 +48,7 @@ async function load(){ $('summary').textContent='داتا بار دەکرێت...
 $('refresh').addEventListener('click',load);load();setInterval(load,10*60*1000);
 let map=null,radarLayer=null,frames=[],frameIndex=0,playTimer=null,apiData=null;
 function showFrame(i){if(!frames.length||!apiData)return;frameIndex=(i+frames.length)%frames.length;const f=frames[frameIndex];if(radarLayer)map.removeLayer(radarLayer);const url=apiData.host+f.path+'/256/{z}/{x}/{y}/2/1_1.png';radarLayer=L.tileLayer(url,{tileSize:256,opacity:.78,maxNativeZoom:7,maxZoom:9,attribution:'Weather data © <a href="https://www.rainviewer.com/">RainViewer</a>'});radarLayer.addTo(map);$('radarTime').textContent='کاتی وێنە: '+new Date(f.time*1000).toLocaleString('ckb-IQ',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'})+' • فریم '+(frameIndex+1)+'/'+frames.length}
-async function initRadar(){if(!window.L){$('radarTime').textContent='نەخشە بار نەبوو؛ ئینتەرنێت بپشکنە.';return}map=L.map('map',{zoomControl:true}).setView([lat,lon],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);L.marker([lat,lon]).addTo(map).bindPopup('سلێمانی • KMS Weather Channel');try{const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');if(!r.ok)throw Error('radar');apiData=await r.json();frames=(apiData.radar&&apiData.radar.past)||[];if(!frames.length)throw Error('no frames');showFrame(frames.length-1)}catch(e){$('radarTime').textContent='داتای ڕادار بەردەست نییە لەم کاتەدا.'}}
+async function initRadar(){if(!window.L){$('radarTime').textContent='نەخشە بار نەبوو؛ ئینتەرنێت بپشکنە.';return}map=L.map('map',{zoomControl:true}).setView([lat,lon],6);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);L.marker([lat,lon]).addTo(map).bindPopup('سلێمانی • Kurdistan Meteorologist Channel');try{const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');if(!r.ok)throw Error('radar');apiData=await r.json();frames=(apiData.radar&&apiData.radar.past)||[];if(!frames.length)throw Error('no frames');showFrame(frames.length-1)}catch(e){$('radarTime').textContent='داتای ڕادار بەردەست نییە لەم کاتەدا.'}}
 function stopRadar(){if(playTimer)clearInterval(playTimer);playTimer=null;$('playFrame').textContent='▶ پەخش'}
 function playRadar(){if(playTimer){stopRadar();return}$('playFrame').textContent='Ⅱ وەستان';playTimer=setInterval(()=>showFrame(frameIndex+1),900)}
 $('prevFrame').addEventListener('click',()=>{stopRadar();showFrame(frameIndex-1)});$('nextFrame').addEventListener('click',()=>{stopRadar();showFrame(frameIndex+1)});$('playFrame').addEventListener('click',playRadar);initRadar();
