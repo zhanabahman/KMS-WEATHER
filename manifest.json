@@ -1,11 +1,19 @@
 {
-  "name": "KMS Weather",
+  "name": "KMS Weather Channel",
   "short_name": "KMS Weather",
   "lang": "ckb",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#071426",
-  "theme_color": "#071b35",
-  "description": "پێشبینی کەشوهەوای سلێمانی"
+  "background_color": "#071526",
+  "theme_color": "#061a31",
+  "description": "کەناڵی کەشوهەوای سلێمانی",
+  "icons": [
+    {
+      "src": "kms-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
