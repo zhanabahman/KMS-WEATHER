@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35"><link rel="manifest" href="manifest.json">
+<title>KMS | خزمەتگوزاری کەشناسی کوردستان</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#102844;--line:#244665;--muted:#a9c0d6;--accent:#63c5ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#071426,#0b2946);color:#f3f8ff;font-family:system-ui,"Noto Sans Arabic",sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;border-bottom:1px solid var(--line);background:#081a2d}header small{color:var(--accent);letter-spacing:.08em}h1{margin:8px 0;font-size:26px}p{color:var(--muted);line-height:1.7}.wrap{max-width:950px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{border:1px solid #2d6288;border-radius:99px;padding:7px 12px;color:#aee1ff;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}.card{background:linear-gradient(145deg,#12304e,#0d233b);border:1px solid var(--line);border-radius:17px;padding:16px;min-height:112px}.label{font-size:13px;color:var(--muted)}.value{font-size:27px;font-weight:700;margin-top:10px}.unit{font-size:14px;color:var(--muted)}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.hero .card{min-height:180px}.temp{font-size:54px;font-weight:750;margin-top:8px}.btn{background:#147db7;border:0;color:white;padding:11px 16px;border-radius:10px;font-weight:700;font-size:15px}button{cursor:pointer}footer{border-top:1px solid var(--line);margin-top:25px;padding:18px 0;color:var(--muted);font-size:12px}@media(max-width:600px){.hero{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="top"><div><small>KURDISTAN METEOROLOGICAL SERVICE</small><h1>خزمەتگوزاری کەشناسی کوردستان</h1><p>پێشبینی و داتای کەشوهەوای سلێمانی</p></div><span class="pill">KMS • SLEMANI</span></div></div></header>
+<main class="wrap">
+<div class="top"><div><h2>بارودۆخی ئێستا</h2><p id="updated">چاوەڕێی داتا...</p></div><button class="btn" id="refresh">نوێکردنەوە ↻</button></div>
+<section class="hero"><div class="card"><div class="label">پلەی گەرمی</div><div class="temp" id="temp">--°</div><p id="summary">داتا بار دەکرێت</p></div><div class="card"><div class="label">شوێن</div><div class="value">سلێمانی</div><p>کوردستان • عێراق</p><div class="label" id="condition">—</div></div></section>
+<section class="grid">
+<div class="card"><div class="label">ڕێژەی شێ</div><div class="value" id="humidity">-- <span class="unit">%</span></div></div>
+<div class="card"><div class="label">فشاری هەوا</div><div class="value" id="pressure">-- <span class="unit">hPa</span></div></div>
+<div class="card"><div class="label">خێرایی با</div><div class="value" id="wind">-- <span class="unit">km/h</span></div></div>
+<div class="card"><div class="label">ئاڕاستەی با</div><div class="value" id="direction">--</div></div>
+<div class="card"><div class="label">هەور</div><div class="value" id="cloud">-- <span class="unit">%</span></div></div>
+<div class="card"><div class="label">باران</div><div class="value" id="rain">-- <span class="unit">mm</span></div></div>
+</section>
+<h2>پێشبینی ٣ ڕۆژی داهاتوو</h2><section class="grid" id="forecast"><div class="card">داتا بار دەکرێت...</div></section>
+<footer>ئەمە پڕۆژەیەکی کەشناسیی سەربەخۆ و کەسییە، نەک دامەزراوەی فەرمی حکومی. داتاکان لە مۆدێلی پێشبینی و API وەردەگیرێن و پێوانەی ڕاستەوخۆی ئامێرەکانی وێستگەی کەشناسی نین. <br>Data source: Open-Meteo</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),lat=35.56,lon=45.44;
+function direction(d){if(d==null)return'--';return ['باكوور','باشووری ڕۆژهەڵات','ڕۆژهەڵات','باشووری ڕۆژئاوا','باشوور','باكووری ڕۆژئاوا','ڕۆژئاوا','باكووری ڕۆژهەڵات'][Math.round(d/45)%8]}
+function desc(c){if(c===0)return'ئاسمانی ڕوون';if(c<25)return'کەم هەور';if(c<50)return'هەوری مامناوەند';if(c<85)return'هەوری زۆر';return'ئاسمانی تەواو هەوراو'}
+async function load(){ $('summary').textContent='داتا بار دەکرێت...';try{const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FBaghdad&forecast_days=3';const r=await fetch(u);if(!r.ok)throw Error('API error');const d=await r.json(),c=d.current;$('temp').textContent=Math.round(c.temperature_2m)+'°';$('summary').textContent=desc(c.cloud_cover);$('condition').textContent='هەستی گەرمی: '+Math.round(c.apparent_temperature)+'°C';$('humidity').innerHTML=Math.round(c.relative_humidity_2m)+' <span class="unit">%</span>';$('pressure').innerHTML=Math.round(c.pressure_msl)+' <span class="unit">hPa</span>';$('wind').innerHTML=Math.round(c.wind_speed_10m)+' <span class="unit">km/h</span>';$('direction').textContent=direction(c.wind_direction_10m);$('cloud').innerHTML=Math.round(c.cloud_cover)+' <span class="unit">%</span>';$('rain').innerHTML=Number(c.precipitation).toFixed(1)+' <span class="unit">mm</span>';$('updated').textContent='نوێکراوەتەوە: '+new Date(c.time).toLocaleString('ckb-IQ');$('forecast').innerHTML=d.daily.time.map((day,i)=>'<div class="card"><div class="label">'+day+'</div><div class="value">'+Math.round(d.daily.temperature_2m_max[i])+'° / '+Math.round(d.daily.temperature_2m_min[i])+'°</div><p>'+desc(d.daily.weather_code[i]===0?0:65)+'</p><div class="label">باران: '+d.daily.precipitation_sum[i]+' mm</div></div>').join('')}catch(e){$('summary').textContent='نەتوانرا داتا وەربگیرێت. ئینتەرنێت بپشکنە و دووبارە هەوڵ بدە.';$('updated').textContent='هەڵە لە پەیوەندی بە داتا';}}
+$('refresh').addEventListener('click',load);load();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
