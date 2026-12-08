@@ -1,13 +1,13 @@
 {
   "name": "Kurdistan Meteorologist Channel",
-  "short_name": "Kurdistan Meteorologist",
+  "short_name": "KMS Weather",
   "lang": "ckb",
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#071526",
-  "theme_color": "#061a31",
-  "description": "کەناڵی کەشوهەوای سلێمانی",
+  "background_color": "#061321",
+  "theme_color": "#071a2d",
+  "description": "KMS Weather — زانیاری و پێشبینی کەشوهەوای سلێمانی، پڕۆژەیەکی سەربەخۆ لەلایەن Zhanyar Bahman Faiq.",
   "icons": [
     {
       "src": "kms-logo.svg",
