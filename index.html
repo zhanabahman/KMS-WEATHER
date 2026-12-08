@@ -130,7 +130,7 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
  const status=document.getElementById('kmsRadarStatus'),timeLabel=document.getElementById('kmsRadarTime'),slider=document.getElementById('kmsRadarFrame'),playBtn=document.getElementById('kmsRadarPlay'),refreshBtn=document.getElementById('kmsRadarRefresh'),latestBtn=document.getElementById('kmsRadarLatest');
  if(!window.L){if(status)status.textContent='MAP LIBRARY UNAVAILABLE';return;}
  const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:10,zoomControl:true}).setView([35.56,45.44],7);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{minZoom:3,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',minZoom:3,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  L.circleMarker([35.56,45.44],{radius:7,color:'#f4f8fc',weight:2,fillColor:'#4cc9f0',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • SULAYMANIYAH');
  let frames=[],overlay=null,index=0,latestObservedIndex=0,timer=null,loading=false;
  function stop(){if(timer)clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='▶ PLAY LOOP';}
