@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071a2d"><meta name="description" content="Kurdistan Meteorologist Channel — زانیاری و پێشبینی کەشوهەوای سلێمانی">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><link rel="icon" type="image/svg+xml" href="kms-logo.svg">
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="kms-logo.svg">
 <link rel="preconnect" href="https://api.open-meteo">
 <title>Kurdistan Meteorologist Channel | KMS Weather</title>
 <style>
@@ -101,13 +101,11 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
 </section>
 
 <section class="radar-wrap section-anchor kms-scope" id="radar-section">
-<div class="scope-topbar"><div class="scope-brand"><span class="scope-mark">KMS</span><div><b>KMS SCOPE</b><small>RADAR DISPLAY • SULAYMANIYAH</small></div></div><span class="scope-live"><i></i> LIVE DATA FEED</span></div>
-<div class="radar-head"><div><div class="eyebrow">RADARSCOPE-INSPIRED DISPLAY</div><h2 class="section-title">ڕاداری باران — سلێمانی</h2><div class="muted">ڕووکارێکی پیشەیی لە شێوازی RadarScope؛ داتای ڕاداری RainViewer بەکاردێت.</div></div><span class="tag" id="kmsRadarStatus">بارکردنی ڕادار...</span></div>
-<div class="scope-toolbar"><span class="scope-chip active">PRECIPITATION</span><span class="scope-chip">COMPOSITE RADAR</span><span class="scope-chip">SULAYMANIYAH • IRAQ</span><span class="scope-spacer"></span><button class="btn" id="kmsRadarLatest" type="button">LATEST</button><button class="btn" id="kmsRadarRefresh" type="button">REFRESH ↻</button></div>
-<div id="kmsRadarMap" role="application" aria-label="Radar-style precipitation map centered on Sulaymaniyah" style="height:520px;width:100%;background:#050d16"></div>
-<div class="scope-controls"><button class="btn" id="kmsRadarPlay" type="button">▶ PLAY LOOP</button><input id="kmsRadarFrame" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time frame"><span class="scope-time" id="kmsRadarTime">RADAR TIME: --</span></div>
-<div class="scope-legend"><b>PRECIPITATION INTENSITY</b><div class="scope-colors"><span style="background:#5acb65"></span><span style="background:#c6df42"></span><span style="background:#f2d33b"></span><span style="background:#f39b32"></span><span style="background:#e94b3c"></span><span style="background:#c44acb"></span></div><div class="scope-legend-labels"><span>Light</span><span>Moderate</span><span>Heavy</span><span>Very heavy</span></div></div>
-<div class="radar-foot"><b>DATA SOURCE & LIMITATIONS:</b> RainViewer public radar tiles on OpenStreetMap. This is a RadarScope-inspired interface, not the RadarScope app or its data. The layer shows precipitation imagery only; it does not provide verified Doppler velocity, spectrum width, storm-relative velocity, or official warning products. Radar coverage and quality vary by region, so missing echoes do not prove that no rain is occurring. <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
+<div class="scope-topbar"><div class="scope-brand"><span class="scope-mark">KMS</span><div><b>KMS WEATHER RADAR</b><small>LIVE WEATHER MAP • SULAYMANIYAH</small></div></div><span class="scope-live"><i></i> WINDY MAP</span></div>
+<div class="radar-head"><div><div class="eyebrow">GLOBAL RADAR & LIGHTNING MAP</div><h2 class="section-title">ڕاداری باران و تۆفان — سلێمانی</h2><div class="muted">نەخشەی ڕاداری Windy لە ناو ماڵپەڕەکەدا؛ کۆنتڕۆڵی کات و چینەکانی نەخشە لەناو خودی نەخشەکەدان.</div></div><span class="tag" id="kmsRadarStatus">WINDY RADAR MAP</span></div>
+<div class="scope-toolbar"><span class="scope-chip active">RADAR + LIGHTNING</span><span class="scope-chip">GLOBAL WEATHER MAP</span><span class="scope-chip">SULAYMANIYAH • IRAQ</span><span class="scope-spacer"></span><button class="btn" id="kmsRadarRefresh" type="button">RELOAD MAP ↻</button><a class="btn" href="https://www.windy.com/?radar,35.56,45.44,6" target="_blank" rel="noopener" style="text-decoration:none">OPEN WINDY ↗</a></div>
+<iframe id="kmsWindyRadar" title="Windy radar and lightning map centered on Sulaymaniyah, Iraq" src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=default&metricTemp=default&metricWind=default&zoom=6&overlay=radar&product=ecmwf&level=surface&lat=35.56&lon=45.44&message=true" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:520px;border:0;background:#050d16"></iframe>
+<div class="radar-foot"><b>DATA SOURCE & LIMITATIONS:</b> Windy radar/lightning map. Radar availability in Iraq and the wider Middle East is limited; some map areas may show model-derived precipitation rather than direct local Doppler-radar observations. A blank radar area does not prove that no storm is present. This display is not an official warning service and does not provide verified local storm velocity data. <a href="https://www.windy.com/?radar,35.56,45.44,6" target="_blank" rel="noopener">Open Windy radar</a> · <a href="https://community.windy.com/topic/29976/middle-east-weather-radar/11" target="_blank" rel="noopener">Windy coverage discussion</a>.</div>
 </section>
 
 <section class="section">
@@ -122,59 +120,24 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
 <footer><div class="creator">دروستکراو و پەرەپێدراوە لەلایەن: Zhanyar Bahman Faiq</div><div> KMS Weather — Kurdistan Meteorologist Channel، پڕۆژەیەکی سەربەخۆ و کەسییە بۆ زانیاری و چاودێری کەشوهەوا لە کوردستان.</div><div class="muted">سەرچاوەی پێشبینی: Open-Meteo. ئەم ماڵپەڕە دامەزراوەی فەرمی حکومی نییە و هیچ پەیوەندییەکی بە NOAA یان The Weather Channel نییە. زانیارییەکان بۆ فێربوون و چاودێریی گشتییە؛ بۆ ئاگادارییە مەترسیدارەکان سەرچاوە فەرمییەکان ببینە.</div><div class="footer-mark"><span>© KMS Weather</span><span id="footerStatus">چاوەڕێی پەیوەندی...</span></div></footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
 <script>
 
-/* KMS SCOPE radar engine — RainViewer precipitation radar with past + nowcast frames */
+/* KMS radar embed — Windy global radar/lightning map */
 (function(){
- const status=document.getElementById('kmsRadarStatus'),timeLabel=document.getElementById('kmsRadarTime'),slider=document.getElementById('kmsRadarFrame'),playBtn=document.getElementById('kmsRadarPlay'),refreshBtn=document.getElementById('kmsRadarRefresh'),latestBtn=document.getElementById('kmsRadarLatest');
- if(!window.L){if(status)status.textContent='MAP LIBRARY UNAVAILABLE';return;}
- const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:10,zoomControl:true}).setView([35.56,45.44],7);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{subdomains:'abc',minZoom:3,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
- L.circleMarker([35.56,45.44],{radius:7,color:'#f4f8fc',weight:2,fillColor:'#4cc9f0',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • SULAYMANIYAH');
- let frames=[],overlay=null,index=0,latestObservedIndex=0,timer=null,loading=false;
- function stop(){if(timer)clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='▶ PLAY LOOP';}
- function showFrame(i){
-  if(!frames.length)return;
-  index=Math.max(0,Math.min(frames.length-1,i));
-  const frame=frames[index],url=frame.host+frame.path+'/256/{z}/{x}/{y}/2/1_1.png';
-  if(overlay)map.removeLayer(overlay);
-  overlay=L.tileLayer(url,{tileSize:256,opacity:.9,minZoom:3,maxNativeZoom:7,maxZoom:10,updateWhenIdle:true,keepBuffer:3,attribution:'Precipitation imagery © <a href="https://www.rainviewer.com/">RainViewer</a>'});
-  overlay.on('tileerror',()=>{if(status)status.textContent='RADAR TILE ERROR — TRY REFRESH';});
-  overlay.addTo(map);
-  slider.value=String(index);
-  const stamp=new Date(frame.time*1000).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
-  timeLabel.textContent=(frame.kind==='nowcast'?'NOWCAST • ':'OBSERVED • ') + stamp;
+ const frame=document.getElementById('kmsWindyRadar');
+ const status=document.getElementById('kmsRadarStatus');
+ const refresh=document.getElementById('kmsRadarRefresh');
+ if(frame){
+  frame.addEventListener('load',()=>{if(status)status.textContent='WINDY MAP LOADED • COVERAGE VARIES';});
  }
- async function loadFrames(){
-  if(loading)return;
-  loading=true;if(status)status.textContent='CONNECTING TO RADAR FEED...';if(refreshBtn)refreshBtn.disabled=true;
-  try{
-   const response=await fetch('https://api.rainviewer.com/public/weather-maps.json',{cache:'no-store'});
-   if(!response.ok)throw new Error('HTTP '+response.status);
-   const data=await response.json();
-   if(!data.host||!data.radar||!Array.isArray(data.radar.past))throw new Error('Invalid radar response');
-   const past=data.radar.past.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host,kind:'past'}));
-   const nowcast=Array.isArray(data.radar.nowcast)?data.radar.nowcast.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host,kind:'nowcast'})):[];
-   if(!past.length)throw new Error('No observed radar frames available');
-   frames=past.concat(nowcast);
-   latestObservedIndex=past.length-1;
-   slider.max=String(frames.length-1);
-   showFrame(latestObservedIndex);
-   if(status)status.textContent='RAINVIEWER • '+past.length+' OBSERVED + '+nowcast.length+' NOWCAST FRAMES';
-  }catch(err){if(status)status.textContent='RADAR FEED UNAVAILABLE';timeLabel.textContent='Could not load radar imagery. Check the connection and retry.';}
-  finally{loading=false;if(refreshBtn)refreshBtn.disabled=false;}
+ if(refresh&&frame){
+  refresh.addEventListener('click',()=>{
+   if(status)status.textContent='RELOADING WINDY MAP...';
+   const src=frame.getAttribute('src');
+   frame.setAttribute('src',src);
+  });
  }
- slider.addEventListener('input',()=>{stop();showFrame(Number(slider.value));});
- playBtn.addEventListener('click',()=>{
-  if(timer){stop();return;}if(!frames.length)return;
-  if(index>=frames.length-1)showFrame(0);
-  playBtn.textContent='Ⅱ PAUSE LOOP';
-  timer=setInterval(()=>{if(index>=frames.length-1){stop();return;}showFrame(index+1);},700);
- });
- refreshBtn.addEventListener('click',()=>{stop();loadFrames();});
- latestBtn.addEventListener('click',()=>{stop();showFrame(latestObservedIndex);});
- loadFrames();setInterval(()=>{if(!timer)loadFrames();},5*60*1000);setTimeout(()=>map.invalidateSize(),300);
 })();
 
 const $=id=>document.getElementById(id),lat=35.56,lon=45.44;
