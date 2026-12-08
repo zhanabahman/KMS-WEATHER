@@ -1,4 +1,4 @@
-const CACHE = 'kms-weather-v5';
+const CACHE = 'kms-weather-v6';
 const PRECACHE = ['./', './index.html', './manifest.json', './kms-logo.svg'];
 
 self.addEventListener('install', event => {
@@ -11,7 +11,6 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  // Keep weather APIs, radar embeds, and map tiles online.
   if (url.origin !== self.location.origin) return;
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then(response => {
