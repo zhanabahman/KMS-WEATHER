@@ -128,12 +128,15 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
  const frame=document.getElementById('kmsWindyRadar');
  const status=document.getElementById('kmsRadarStatus');
  const refresh=document.getElementById('kmsRadarRefresh');
+ let loadTimer=null;const markPending=()=>{if(status)status.textContent='WAITING FOR WINDY MAP...';if(loadTimer)clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(status)status.textContent='MAP LOAD NOT CONFIRMED';},15000);};
  if(frame){
-  let loadTimer=null;const markPending=()=>{if(status)status.textContent='WAITING FOR WINDY MAP...';if(loadTimer)clearTimeout(loadTimer);loadTimer=setTimeout(()=>{if(status)status.textContent='MAP LOAD NOT CONFIRMED';},15000);};frame.addEventListener('load',()=>{if(loadTimer)clearTimeout(loadTimer);if(status)status.textContent='MAP EMBED LOADED • RADAR DATA UNVERIFIED';});frame.addEventListener('error',()=>{if(loadTimer)clearTimeout(loadTimer);if(status)status.textContent='MAP EMBED FAILED TO LOAD';});markPending();
+  frame.addEventListener('load',()=>{if(loadTimer)clearTimeout(loadTimer);if(status)status.textContent='MAP EMBED LOADED • RADAR DATA UNVERIFIED';});
+  frame.addEventListener('error',()=>{if(loadTimer)clearTimeout(loadTimer);if(status)status.textContent='MAP EMBED FAILED TO LOAD';});
+  markPending();
  }
  if(refresh&&frame){
   refresh.addEventListener('click',()=>{
-   if(status)status.textContent='RELOADING WINDY MAP...';
+   markPending();
    const src=frame.getAttribute('src');
    frame.setAttribute('src',src);
   });
