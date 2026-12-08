@@ -125,25 +125,26 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 
-/* KMS SCOPE radar engine — RainViewer public precipitation tiles; not RadarScope data */
+/* KMS SCOPE radar engine — RainViewer precipitation radar with past + nowcast frames */
 (function(){
  const status=document.getElementById('kmsRadarStatus'),timeLabel=document.getElementById('kmsRadarTime'),slider=document.getElementById('kmsRadarFrame'),playBtn=document.getElementById('kmsRadarPlay'),refreshBtn=document.getElementById('kmsRadarRefresh'),latestBtn=document.getElementById('kmsRadarLatest');
  if(!window.L){if(status)status.textContent='MAP LIBRARY UNAVAILABLE';return;}
- const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:9,zoomControl:true}).setView([35.56,45.44],6);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:3,maxZoom:9,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
- L.circleMarker([35.56,45.44],{radius:6,color:'#f4f8fc',weight:2,fillColor:'#4cc9f0',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • SULAYMANIYAH');
- let frames=[],overlay=null,index=0,timer=null,loading=false;
+ const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:10,zoomControl:true}).setView([35.56,45.44],7);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{minZoom:3,maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+ L.circleMarker([35.56,45.44],{radius:7,color:'#f4f8fc',weight:2,fillColor:'#4cc9f0',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • SULAYMANIYAH');
+ let frames=[],overlay=null,index=0,latestObservedIndex=0,timer=null,loading=false;
  function stop(){if(timer)clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='▶ PLAY LOOP';}
  function showFrame(i){
   if(!frames.length)return;
   index=Math.max(0,Math.min(frames.length-1,i));
   const frame=frames[index],url=frame.host+frame.path+'/256/{z}/{x}/{y}/2/1_1.png';
   if(overlay)map.removeLayer(overlay);
-  overlay=L.tileLayer(url,{tileSize:256,opacity:.88,minZoom:3,maxNativeZoom:7,maxZoom:9,updateWhenIdle:true,keepBuffer:2,attribution:'Precipitation imagery © <a href="https://www.rainviewer.com/">RainViewer</a>'});
-  overlay.on('tileerror',()=>{if(status)status.textContent='RADAR TILE ERROR';});
+  overlay=L.tileLayer(url,{tileSize:256,opacity:.9,minZoom:3,maxNativeZoom:7,maxZoom:10,updateWhenIdle:true,keepBuffer:3,attribution:'Precipitation imagery © <a href="https://www.rainviewer.com/">RainViewer</a>'});
+  overlay.on('tileerror',()=>{if(status)status.textContent='RADAR TILE ERROR — TRY REFRESH';});
   overlay.addTo(map);
   slider.value=String(index);
-  timeLabel.textContent='RADAR TIME: '+new Date(frame.time*1000).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
+  const stamp=new Date(frame.time*1000).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
+  timeLabel.textContent=(frame.kind==='nowcast'?'NOWCAST • ':'OBSERVED • ') + stamp;
  }
  async function loadFrames(){
   if(loading)return;
@@ -153,10 +154,14 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
    if(!response.ok)throw new Error('HTTP '+response.status);
    const data=await response.json();
    if(!data.host||!data.radar||!Array.isArray(data.radar.past))throw new Error('Invalid radar response');
-   const next=data.radar.past.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host}));
-   if(!next.length)throw new Error('No radar frames available');
-   frames=next;slider.max=String(frames.length-1);showFrame(frames.length-1);
-   if(status)status.textContent='RAINVIEWER FEED • '+frames.length+' FRAMES';
+   const past=data.radar.past.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host,kind:'past'}));
+   const nowcast=Array.isArray(data.radar.nowcast)?data.radar.nowcast.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host,kind:'nowcast'})):[];
+   if(!past.length)throw new Error('No observed radar frames available');
+   frames=past.concat(nowcast);
+   latestObservedIndex=past.length-1;
+   slider.max=String(frames.length-1);
+   showFrame(latestObservedIndex);
+   if(status)status.textContent='RAINVIEWER • '+past.length+' OBSERVED + '+nowcast.length+' NOWCAST FRAMES';
   }catch(err){if(status)status.textContent='RADAR FEED UNAVAILABLE';timeLabel.textContent='Could not load radar imagery. Check the connection and retry.';}
   finally{loading=false;if(refreshBtn)refreshBtn.disabled=false;}
  }
@@ -165,11 +170,11 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
   if(timer){stop();return;}if(!frames.length)return;
   if(index>=frames.length-1)showFrame(0);
   playBtn.textContent='Ⅱ PAUSE LOOP';
-  timer=setInterval(()=>{if(index>=frames.length-1){stop();return;}showFrame(index+1);},850);
+  timer=setInterval(()=>{if(index>=frames.length-1){stop();return;}showFrame(index+1);},700);
  });
  refreshBtn.addEventListener('click',()=>{stop();loadFrames();});
- latestBtn.addEventListener('click',()=>{stop();if(frames.length)showFrame(frames.length-1);});
- loadFrames();setInterval(()=>{if(!timer)loadFrames();},10*60*1000);setTimeout(()=>map.invalidateSize(),300);
+ latestBtn.addEventListener('click',()=>{stop();showFrame(latestObservedIndex);});
+ loadFrames();setInterval(()=>{if(!timer)loadFrames();},5*60*1000);setTimeout(()=>map.invalidateSize(),300);
 })();
 
 const $=id=>document.getElementById(id),lat=35.56,lon=45.44;
