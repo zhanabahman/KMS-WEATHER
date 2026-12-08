@@ -33,6 +33,23 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
 @media(max-width:900px){.forecast{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.radar-wrap iframe{height:390px}.hero{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.forecast{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:flex-start}.brand img{width:54px;height:54px}.live{font-size:10px;padding:7px 9px}.radar-wrap iframe{height:390px}.info-grid{grid-template-columns:1fr}.current{min-height:160px}}
 
+
+/* RadarScope-inspired KMS radar console */
+.kms-scope{background:#050d16;border:1px solid #29445b;box-shadow:0 14px 38px #0007}
+.kms-scope .radar-head{background:#0a1724;border-bottom:1px solid #263d51}
+.scope-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#030a11;border-bottom:1px solid #263d51}
+.scope-brand{display:flex;align-items:center;gap:10px}.scope-brand b{display:block;font-size:13px;letter-spacing:.14em;color:#e8f5ff}.scope-brand small{display:block;font-size:9px;letter-spacing:.1em;color:#829caf;margin-top:3px}
+.scope-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid #4a91b6;border-radius:8px;color:#8ce0ff;font-weight:900;font-size:12px;background:#10283a}
+.scope-live{font-size:10px;letter-spacing:.1em;color:#a9c2d3}.scope-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55d69b;margin-inline-end:7px;box-shadow:0 0 8px #55d69b}
+.scope-toolbar,.scope-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 14px;background:#081522;border-bottom:1px solid #263d51}
+.scope-chip{font-size:9px;letter-spacing:.08em;color:#9eb4c6;border:1px solid #29465e;border-radius:5px;padding:6px 8px}.scope-chip.active{color:#a8e8ff;border-color:#347ba0;background:#102b3e}.scope-spacer{flex:1}
+.scope-toolbar .btn,.scope-controls .btn{font-size:10px;padding:8px 11px;border-radius:6px;box-shadow:none;letter-spacing:.04em}
+.scope-controls{border-top:1px solid #263d51;border-bottom:0}.scope-controls input{flex:1;min-width:130px;accent-color:#64d5ff}.scope-time{font-size:10px;color:#c2d6e5;letter-spacing:.04em;direction:ltr}
+.scope-legend{padding:10px 15px;background:#07121d;border-top:1px solid #263d51}.scope-legend>b{font-size:9px;color:#a9bfd0;letter-spacing:.1em}.scope-colors{display:flex;height:9px;margin-top:8px;border-radius:2px;overflow:hidden}.scope-colors span{flex:1}.scope-legend-labels{display:flex;justify-content:space-between;color:#829caf;font-size:9px;margin-top:4px}
+.kms-scope .radar-foot{background:#081522;border-top:1px solid #263d51;font-size:11px}
+.kms-scope #kmsRadarMap{filter:saturate(.88) contrast(1.06)}
+@media(max-width:620px){.scope-toolbar{gap:6px}.scope-chip{font-size:8px;padding:5px 6px}.scope-spacer{display:none}.scope-time{width:100%}.scope-controls input{order:3;flex-basis:100%}}
+
 /* KMS section navigation */
 .section-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 14px;background:#071a2df2;border-bottom:1px solid #284864;backdrop-filter:blur(12px)}.section-nav a{color:#d9f3ff;text-decoration:none;border:1px solid #31516b;background:#102a43;border-radius:999px;padding:8px 17px;font-size:13px;font-weight:800}.section-nav a:focus,.section-nav a:hover{background:#155477;border-color:#53c4f2}.section-anchor{scroll-margin-top:76px}
 </style></head>
@@ -83,17 +100,14 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
  <div class="data-note"><b>کۆی بارینی ٢٤ کاتژمێری داهاتوو:</b> <span id="rain24">--</span> · <b>زۆرترین ئەگەری باران:</b> <span id="pop24">--</span><div class="muted" id="rain24detail">کۆی باران، بارانی گەورە-سیستەم و ڕشانەوەی ناوخۆیی جیاکراونەتەوە کاتێک داتای مۆدێل بەردەست بێت.</div></div>
 </section>
 
-<section class="radar-wrap section-anchor" id="radar-section">
-<div class="radar-head"><div><div class="eyebrow">KMS • LIVE PRECIPITATION RADAR</div><h2 class="section-title">نەخشەی ڕاداری باران — سلێمانی</h2><div class="muted">ڕاداری کۆکراوەی RainViewer لەسەر نەخشەی جوگرافی؛ وێنە مێژووییەکانی دوو کاتژمێری ڕابردوو.</div></div><span class="tag" id="kmsRadarStatus">بارکردنی ڕادار...</span></div>
-<div id="kmsRadarMap" role="application" aria-label="RainViewer precipitation radar map centered on Sulaymaniyah" style="height:520px;width:100%;background:#12283d"></div>
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px">
-<button class="btn" id="kmsRadarPlay" type="button">▶ پەخشکردن</button>
-<button class="btn" id="kmsRadarRefresh" type="button">نوێکردنەوە ↻</button>
-<button class="btn" id="kmsRadarLatest" type="button">ئێستا</button>
-<input id="kmsRadarFrame" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time frame" style="flex:1;min-width:140px;accent-color:#53c4f2">
-<span class="muted" id="kmsRadarTime">کاتی وێنە: --</span>
-</div>
-<div class="radar-foot"><b>سەرچاوە و سنووری داتا:</b> <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer Weather Radar API</a> · نەخشەی بنەڕەت لە <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. داتاکە وێنەی ڕاداری بارانە، نەک خوێندنەوەی وێستگەی کەشناسیی سلێمانی. ڕاداری RainViewer لە هەموو ناوچەکاندا هەمان داپۆشین نییە؛ بۆیە نەبوونی ڕەنگ بە مانای نەبوونی باران نییە. خزمەتگوزارییەکە تەنها وێنەکانی ڕابردوو دەدات و بۆ بەکارهێنانی کەسی/فێرکارییە.</div>
+<section class="radar-wrap section-anchor kms-scope" id="radar-section">
+<div class="scope-topbar"><div class="scope-brand"><span class="scope-mark">KMS</span><div><b>KMS SCOPE</b><small>RADAR DISPLAY • SULAYMANIYAH</small></div></div><span class="scope-live"><i></i> LIVE DATA FEED</span></div>
+<div class="radar-head"><div><div class="eyebrow">RADARSCOPE-INSPIRED DISPLAY</div><h2 class="section-title">ڕاداری باران — سلێمانی</h2><div class="muted">ڕووکارێکی پیشەیی لە شێوازی RadarScope؛ داتای ڕاداری RainViewer بەکاردێت.</div></div><span class="tag" id="kmsRadarStatus">بارکردنی ڕادار...</span></div>
+<div class="scope-toolbar"><span class="scope-chip active">PRECIPITATION</span><span class="scope-chip">COMPOSITE RADAR</span><span class="scope-chip">SULAYMANIYAH • IRAQ</span><span class="scope-spacer"></span><button class="btn" id="kmsRadarLatest" type="button">LATEST</button><button class="btn" id="kmsRadarRefresh" type="button">REFRESH ↻</button></div>
+<div id="kmsRadarMap" role="application" aria-label="Radar-style precipitation map centered on Sulaymaniyah" style="height:520px;width:100%;background:#050d16"></div>
+<div class="scope-controls"><button class="btn" id="kmsRadarPlay" type="button">▶ PLAY LOOP</button><input id="kmsRadarFrame" type="range" min="0" max="0" value="0" step="1" aria-label="Radar time frame"><span class="scope-time" id="kmsRadarTime">RADAR TIME: --</span></div>
+<div class="scope-legend"><b>PRECIPITATION INTENSITY</b><div class="scope-colors"><span style="background:#5acb65"></span><span style="background:#c6df42"></span><span style="background:#f2d33b"></span><span style="background:#f39b32"></span><span style="background:#e94b3c"></span><span style="background:#c44acb"></span></div><div class="scope-legend-labels"><span>Light</span><span>Moderate</span><span>Heavy</span><span>Very heavy</span></div></div>
+<div class="radar-foot"><b>DATA SOURCE & LIMITATIONS:</b> RainViewer public radar tiles on OpenStreetMap. This is a RadarScope-inspired interface, not the RadarScope app or its data. The layer shows precipitation imagery only; it does not provide verified Doppler velocity, spectrum width, storm-relative velocity, or official warning products. Radar coverage and quality vary by region, so missing echoes do not prove that no rain is occurring. <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</div>
 </section>
 
 <section class="section">
@@ -111,32 +125,29 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 
-/* KMS RainViewer radar engine — official public radar tiles */
+/* KMS SCOPE radar engine — RainViewer public precipitation tiles; not RadarScope data */
 (function(){
  const status=document.getElementById('kmsRadarStatus'),timeLabel=document.getElementById('kmsRadarTime'),slider=document.getElementById('kmsRadarFrame'),playBtn=document.getElementById('kmsRadarPlay'),refreshBtn=document.getElementById('kmsRadarRefresh'),latestBtn=document.getElementById('kmsRadarLatest');
- if(!window.L){if(status)status.textContent='نەخشە بارنەکرا';return;}
- const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:7}).setView([35.56,45.44],6);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:3,maxZoom:7,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
- L.circleMarker([35.56,45.44],{radius:7,color:'#fff',weight:2,fillColor:'#36b9ef',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • Sulaymaniyah');
+ if(!window.L){if(status)status.textContent='MAP LIBRARY UNAVAILABLE';return;}
+ const map=L.map('kmsRadarMap',{scrollWheelZoom:true,minZoom:3,maxZoom:9,zoomControl:true}).setView([35.56,45.44],6);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:3,maxZoom:9,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ L.circleMarker([35.56,45.44],{radius:6,color:'#f4f8fc',weight:2,fillColor:'#4cc9f0',fillOpacity:1}).addTo(map).bindPopup('سلێمانی • SULAYMANIYAH');
  let frames=[],overlay=null,index=0,timer=null,loading=false;
- function stop(){if(timer)clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='▶ پەخشکردن';}
+ function stop(){if(timer)clearInterval(timer);timer=null;if(playBtn)playBtn.textContent='▶ PLAY LOOP';}
  function showFrame(i){
   if(!frames.length)return;
   index=Math.max(0,Math.min(frames.length-1,i));
-  const frame=frames[index];
-  const url=frame.host+frame.path+'/256/{z}/{x}/{y}/2/1_1.png';
+  const frame=frames[index],url=frame.host+frame.path+'/256/{z}/{x}/{y}/2/1_1.png';
   if(overlay)map.removeLayer(overlay);
-  overlay=L.tileLayer(url,{tileSize:256,opacity:.78,minZoom:3,maxNativeZoom:7,maxZoom:7,updateWhenIdle:true,keepBuffer:2,attribution:'Radar © <a href="https://www.rainviewer.com/">RainViewer</a>'});
-  overlay.on('tileerror',()=>{if(status)status.textContent='هەندێک وێنەی ڕادار بارنەبوو';});
+  overlay=L.tileLayer(url,{tileSize:256,opacity:.88,minZoom:3,maxNativeZoom:7,maxZoom:9,updateWhenIdle:true,keepBuffer:2,attribution:'Precipitation imagery © <a href="https://www.rainviewer.com/">RainViewer</a>'});
+  overlay.on('tileerror',()=>{if(status)status.textContent='RADAR TILE ERROR';});
   overlay.addTo(map);
   slider.value=String(index);
-  timeLabel.textContent='کاتی وێنە: '+new Date(frame.time*1000).toLocaleString('ckb-IQ',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+  timeLabel.textContent='RADAR TIME: '+new Date(frame.time*1000).toLocaleString('en-GB',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'short'});
  }
  async function loadFrames(){
   if(loading)return;
-  loading=true;
-  if(status)status.textContent='وەرگرتنی داتای ڕادار...';
-  if(refreshBtn)refreshBtn.disabled=true;
+  loading=true;if(status)status.textContent='CONNECTING TO RADAR FEED...';if(refreshBtn)refreshBtn.disabled=true;
   try{
    const response=await fetch('https://api.rainviewer.com/public/weather-maps.json',{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
@@ -144,31 +155,21 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
    if(!data.host||!data.radar||!Array.isArray(data.radar.past))throw new Error('Invalid radar response');
    const next=data.radar.past.filter(x=>x.path&&x.time).map(x=>({time:x.time,path:x.path,host:data.host}));
    if(!next.length)throw new Error('No radar frames available');
-   frames=next;
-   slider.max=String(frames.length-1);
-   showFrame(frames.length-1);
-   if(status)status.textContent='RainViewer • '+frames.length+' وێنەی ڕابردوو';
-  }catch(err){
-   if(status)status.textContent='داتای ڕادار بەردەست نییە';
-   timeLabel.textContent='نەتوانرا ڕادار باربکرێت؛ ئینتەرنێت بپشکنە و دووبارە هەوڵ بدەرەوە.';
-  }finally{
-   loading=false;
-   if(refreshBtn)refreshBtn.disabled=false;
-  }
+   frames=next;slider.max=String(frames.length-1);showFrame(frames.length-1);
+   if(status)status.textContent='RAINVIEWER FEED • '+frames.length+' FRAMES';
+  }catch(err){if(status)status.textContent='RADAR FEED UNAVAILABLE';timeLabel.textContent='Could not load radar imagery. Check the connection and retry.';}
+  finally{loading=false;if(refreshBtn)refreshBtn.disabled=false;}
  }
  slider.addEventListener('input',()=>{stop();showFrame(Number(slider.value));});
  playBtn.addEventListener('click',()=>{
-  if(timer){stop();return;}
-  if(!frames.length)return;
+  if(timer){stop();return;}if(!frames.length)return;
   if(index>=frames.length-1)showFrame(0);
-  playBtn.textContent='Ⅱ وەستاندن';
+  playBtn.textContent='Ⅱ PAUSE LOOP';
   timer=setInterval(()=>{if(index>=frames.length-1){stop();return;}showFrame(index+1);},850);
  });
  refreshBtn.addEventListener('click',()=>{stop();loadFrames();});
  latestBtn.addEventListener('click',()=>{stop();if(frames.length)showFrame(frames.length-1);});
- loadFrames();
- setInterval(()=>{if(!timer)loadFrames();},10*60*1000);
- setTimeout(()=>map.invalidateSize(),300);
+ loadFrames();setInterval(()=>{if(!timer)loadFrames();},10*60*1000);setTimeout(()=>map.invalidateSize(),300);
 })();
 
 const $=id=>document.getElementById(id),lat=35.56,lon=45.44;
