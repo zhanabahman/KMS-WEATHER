@@ -21,22 +21,6 @@ header{background:linear-gradient(115deg,#06182a,#0b3554 65%,#104b6a);border-bot
 .info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.info-card{background:#0c2238;border:1px solid #1d3b56;border-radius:14px;padding:14px}.info-card b{display:block;margin-bottom:6px;color:#eaf8ff}.data-note{background:#102a43;border:1px solid #31516b;border-radius:13px;padding:13px;margin-top:14px}
 footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1;font-size:12px;line-height:1.9}.creator{color:#e8f7ff;font-weight:800;font-size:14px}.footer-mark{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
 
-.observation{border:1px solid #35617e;background:linear-gradient(145deg,#102d47,#0b2035);border-radius:18px;padding:16px;margin:18px 0}
-.obs-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.obs-status{display:inline-block;border:1px solid #8a6a35;color:#ffe0a0;background:#4a3518;border-radius:99px;padding:5px 10px;font-size:11px}
-.obs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}
-.obs-value{background:#091c2e;border:1px solid #25455f;border-radius:12px;padding:11px}
-.obs-value small{display:block;color:#a9bed1;font-size:11px}.obs-value b{display:block;font-size:19px;margin-top:5px;direction:ltr;text-align:right}
-.analysis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.analysis-card{background:linear-gradient(145deg,#102a43,#0a1e32);border:1px solid #24445f;border-radius:14px;padding:14px;min-width:0}
-.analysis-card b{display:block;color:#dff5ff;margin-bottom:7px}
-.layerbar{height:9px;background:#18354d;border-radius:99px;overflow:hidden;margin:7px 0 10px}
-.layerbar i{display:block;height:100%;background:linear-gradient(90deg,#37a7d8,#8de6f1);border-radius:99px}
-.source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.source-item{background:#0b2136;border:1px solid #25445f;border-radius:12px;padding:12px}
-.source-item b{display:block;margin-bottom:5px}
-.raw-report{white-space:normal;overflow-wrap:anywhere;background:#071827;border:1px solid #29445c;border-radius:10px;padding:10px;font:12px/1.7 ui-monospace,monospace;color:#d4e9f6;margin-top:10px}
-@media(max-width:700px){.obs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analysis-grid,.source-list{grid-template-columns:1fr}}
 .obs-form{margin-top:15px}.obs-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.obs-fields label{display:flex;flex-direction:column;gap:6px;color:#b9d0e1;font-size:12px}.obs-fields input{width:100%;min-width:0;border:1px solid #31536f;border-radius:10px;background:#071b2d;color:#f4f8fc;padding:11px;font:inherit;direction:ltr}.obs-fields input:focus{outline:2px solid #53c4f2;outline-offset:1px}.obs-wide{grid-column:1/-1}.obs-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.obs-clear{background:#26394b;border-color:#53677a}.obs-history{display:grid;gap:8px;margin-top:10px}.obs-entry{background:#091c2e;border:1px solid #25455f;border-radius:12px;padding:12px}.obs-entry-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px}.obs-entry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;color:#c3d8e8;font-size:12px}.obs-entry-grid span{direction:ltr;text-align:right}.obs-entry small{color:#9fb8ca}.obs-entry p{margin:7px 0 0;color:#b7ccdc;font-size:12px}
 @media(max-width:700px){.obs-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.obs-entry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -107,8 +91,6 @@ footer{border-top:1px solid #25445f;padding:22px 0;margin-top:32px;color:#a9bed1
  <div class="section-head"><div><div class="eyebrow">DATA PROVENANCE & QUALITY</div><h2 class="section-title">سەرچاوە و جۆری داتا</h2></div></div>
  <div class="source-list">
   <div class="source-item"><b>پێشبینی و داتای مۆدێل — Open-Meteo</b><div class="muted">داتای پلەی گەرمی، فشار، با، هەور، باران، CAPE و ئەگەری تۆفان لە مۆدێلی ژمارەییەوە دێت. خانەی جۆگرافیی نزیکەی سلێمانی بەکاردێت؛ ئەمە پێوانەی ڕاستەوخۆی شەقام نییە.</div><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">بەڵگەنامەی API ـی Open-Meteo</a></div>
-  <div class="source-item"><b>تۆماری فڕۆکەخانە — Iowa Environmental Mesonet</b><div class="muted">ئەرشیفی METAR/ASOS بۆ کۆدی ORSU/ORSJ. داتا تەنها ئەگەر ڕاپۆرتێکی نوێ هەبێت پیشان دەدرێت؛ ئەرشیفەکە هەموو پێوانەی باران بۆ وڵاتانی دەرەوەی ئەمریکا بەردەست ناکات.</div><a href="https://mesonet.agron.iastate.edu/sites/site.php?network=IQ__ASOS&station=ORSU" target="_blank" rel="noopener">زانیاریی وێستگە</a> · <a href="https://mesonet.agron.iastate.edu/request/download.phtml?network=IQ__ASOS" target="_blank" rel="noopener">ئەرشیفی METAR</a></div>
-  <div class="source-item"><b>ڕووکاری فەرمی داتای فڕۆکەوانی — AviationWeather.gov</b><div class="muted">سەرچاوەی API بۆ METAR و TAF لە ئاستی جیهانی. بەهۆی سنووردارکردنی داواکارییەکانی وێبگەڕ، KMS ڕاستەوخۆی وەک feed بەکاری ناهێنێت.</div><a href="https://aviationweather.gov/data/api/" target="_blank" rel="noopener">بەڵگەنامەی Aviation Weather API</a></div>
   <div class="source-item"><b>نەخشەی ڕادار — WeatherScope</b><div class="muted">نەخشەی لایەنی سێیەمە؛ داپۆشینی ڕاداری ناوخۆی سلێمانی لەم پەڕەیەوە پشتڕاست نەکراوەتەوە. بە بڕیاری فەرمیی کەشوهەوا پشت مەبەستە.</div><a href="https://weatherscope.com/" target="_blank" rel="noopener">ماڵپەڕی WeatherScope</a></div>
  </div>
 </section>
