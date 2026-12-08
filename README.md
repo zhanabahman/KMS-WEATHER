@@ -11,7 +11,7 @@ An independent Kurdish Sorani weather dashboard focused on Slemani, Kurdistan.
 - Twelve-hour outlook and seven-day forecast.
 - Daily rainfall total, rain and shower components, precipitation hours, wind gusts, dominant wind direction, UV maximum, sunrise, and sunset.
 - Educational interpretation of cloud layers, rainfall type and amount, and modelled thunderstorm ingredients.
-- A separate airport-observation panel for the Sulaymaniyah airport METAR archive, querying the legacy ORSU and newer ORSJ identifiers through Iowa Environmental Mesonet (IEM).
+- A separate airport-observation panel for the Sulaymaniyah airport METAR archive, querying the ORSU station identifier through Iowa Environmental Mesonet (IEM).
 - WeatherScope radar embed, with an explicit warning that radar coverage over Slemani has not been independently verified.
 - Kurdish Sorani right-to-left interface and installable PWA support.
 
@@ -30,7 +30,7 @@ The main dashboard and forecasts use Open-Meteo model output for approximate Sle
 
 ### 2. Airport observations — METAR
 
-The separate station panel requests recent airport observations from the Iowa Environmental Mesonet ASOS/METAR archive for ORSU and ORSJ. It only displays values when it receives a recent report. If there is no recent report, a network error, or a stale report, the panel remains unavailable rather than substituting forecast values.
+The separate station panel requests recent airport observations from the Iowa Environmental Mesonet ASOS/METAR archive for ORSU. It only displays values when it receives a recent report. If there is no recent report, a network error, or a stale report, the panel remains unavailable rather than substituting forecast values.
 
 This is an airport observation, not a city-wide observation and not the user's personal weather station. Airport conditions may differ from other parts of Slemani. The archive's documentation notes that precipitation data are unavailable for non-US sites, so the page does not present an airport precipitation amount as an observed value.
 
