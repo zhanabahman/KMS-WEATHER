@@ -1,4 +1,4 @@
-const CACHE = 'kms-weather-v8';
+const CACHE = 'kms-weather-v9';
 const PRECACHE = ['./', './index.html', './manifest.json', './kms-logo.svg'];
 
 self.addEventListener('install', event => {
