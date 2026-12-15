@@ -198,100 +198,43 @@ body{padding-bottom:82px}
 #radar-section .radar-foot{line-height:1.9}
 @media(max-width:620px){body{padding-bottom:78px}.bottom-nav{padding-top:7px}.forecast-main-box{height:250px}.forecast-chart-controls select{min-width:0}.official-radar-head{padding:17px}.official-radar-actions{padding:0 17px 18px}.official-radar-actions .btn{width:100%;text-align:center}}
 
-/* KMS clean white weather-app redesign */
+/* KMS NAVY BLUE THEME */
 :root{
- color-scheme:light;
- --bg:#f2f5f8;--panel:#ffffff;--panel2:#f7faff;--line:#e1e8ef;
- --muted:#68798b;--blue:#087fca;--cyan:#36aee8;--green:#168b68;--amber:#b97812;
+ color-scheme:dark;
+ --bg:#071a2d;--panel:#0d2740;--panel2:#12334f;--line:#244762;
+ --muted:#a9bfd2;--blue:#58c8f2;--cyan:#a1e8fa;--green:#65dfb0;--amber:#ffd17a;
 }
-html{background:#f2f5f8}
-body{
- background:#f2f5f8!important;color:#172b3d!important;
- font-family:system-ui,"Noto Sans Arabic",sans-serif;
-}
-header{
- background:#fff!important;color:#142b40!important;
- border:0!important;border-bottom:1px solid #e2e9ef!important;
- box-shadow:0 2px 12px #193a5510!important;
-}
-.head{max-width:1200px;padding:14px 20px}
-.brand h1{color:#123b5b!important;font-size:clamp(18px,2.8vw,24px);font-weight:850}
-.brand small{color:#087fca!important;letter-spacing:.11em}
-.brand p{color:#62788a!important}
-.live{background:#eaf7ff!important;color:#0878b9!important;border:1px solid #ccecff!important;border-radius:20px}
-.wrap{max-width:1200px;padding:20px 18px 100px}
-.eyebrow{color:#087fca!important;font-weight:850;letter-spacing:.08em}
-.section-title{color:#18364e!important;font-weight:850}
-.muted{color:#687b8d!important}
-.topline{margin:8px 0 14px;align-items:center}
-.btn{background:#087fca!important;color:#fff!important;border:1px solid #087fca!important;border-radius:10px;box-shadow:none!important}
-.secondary-btn{background:#fff!important;color:#087fca!important;border-color:#c8dce9!important}
+html{background:#071a2d!important}
+body{background:radial-gradient(ellipse at 15% 0%,#16476a 0,transparent 36%),#071a2d!important;color:#edf7ff!important}
+header{background:linear-gradient(115deg,#06182a,#0b3554 65%,#104b6a)!important;color:#f4f8fc!important;border:0!important;border-bottom:1px solid #285474!important;box-shadow:0 8px 28px #0004!important}
+.brand h1{color:#f2f9ff!important}.brand small,.eyebrow{color:#83dcff!important}.brand p,.muted{color:#a9bfd2!important}
+.live{background:#0c3552!important;color:#c4f1ff!important;border:1px solid #4b94b8!important}
 .panel,.metric,.day,.hour,.info-card,.chart-card,.analysis-card,.source-item{
- background:#fff!important;color:#1b3449!important;
- border:1px solid #e1e8ef!important;border-radius:15px!important;
- box-shadow:0 3px 12px #193a5509!important;
+ background:linear-gradient(145deg,#102c47,#0a1e32)!important;color:#edf7ff!important;
+ border:1px solid #244762!important;border-radius:16px!important;box-shadow:0 10px 28px #0003!important;
 }
-.hero{gap:12px;margin:14px 0 18px}
-.panel{padding:20px}
-.current{
- background:linear-gradient(120deg,#e9f6ff,#fff 72%)!important;
- border:1px solid #cfe8f7!important;min-height:205px;
-}
-.current:after{background:#69c6f018!important}
-.bigtemp{color:#123e60!important;font-weight:800}
-.condition{color:#294d68!important}
-.weather-symbol{filter:none!important}
-.location-card{background:#fff!important}
-.location-card strong{color:#0a79b9!important}
-.tag{background:#edf7fd!important;color:#0879b9!important;border:1px solid #d6ebf7!important;border-radius:20px}
-.metrics{gap:10px}
-.metric{padding:14px 15px;min-height:86px}
-.metric .name{color:#65798a!important}
-.metric .val{color:#163d5b!important;font-weight:800}
-.unit{color:#6e8292!important}
-.alert{background:#fff8e8!important;color:#654712!important;border:1px solid #f1dfb5!important;border-radius:14px}
-.alert .muted{color:#806a43!important}
-.section{margin-top:23px}
-.section-head{align-items:center;margin-bottom:12px}
-.hourly{gap:9px}
-.hour,.day{padding:13px 10px}
-.hour{background:#fff!important}
-.day{background:#fff!important}
-.forecast{gap:10px}
-.info-grid,.analysis-grid{gap:10px}
-.info-card,.analysis-card{padding:15px}
-.info-card b,.analysis-card b{color:#1d405b}
-.chart-card{padding:15px}
-.chart-box{background:#f7fafc!important;border:1px solid #e7edf2!important;border-radius:12px}
-.forecast-chart-controls select,.forecast-chart-controls label{
- color:#29465e!important;background:#fff!important;border:1px solid #d8e2ea!important;border-radius:9px
-}
-.forecast-chart-note,.chart-status{color:#6b7f90!important}
-.layerbar{background:#eaf0f4!important}
-.data-note{background:#fff!important;color:#28455c!important;border:1px solid #e1e8ef!important;border-radius:13px}
-.source-item a{color:#087fca!important}
-footer{color:#718293!important;border-top:1px solid #e0e7ed!important}
-.creator{color:#24465f!important}
-.bottom-nav{
- background:#fff!important;border-top:1px solid #dfe7ed!important;
- box-shadow:0 -3px 15px #173c580d!important;backdrop-filter:blur(14px);
-}
-.bottom-tab{color:#718496!important}
-.bottom-tab.active{color:#087fca!important}
-.bottom-tab.active:before{background:#087fca!important}
-.bottom-tab small{color:inherit!important}
-button,select,a{transition:background .18s ease,border-color .18s ease,transform .18s ease}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #82cfff;outline-offset:2px}
-@media(max-width:620px){
- .wrap{padding:14px 12px 92px}
- .head{padding:12px 13px}
- .brand img{width:48px;height:48px}
- .hero{grid-template-columns:1fr}
- .current{min-height:180px}
- .panel{padding:16px}
- .metric{padding:12px}
- .bottom-nav{background:#fffffffa!important}
-}
+.current{background:radial-gradient(circle at 85% 75%,#1c83a533,transparent 35%),linear-gradient(135deg,#123a58,#0a1b2c)!important;border-color:#2b5976!important}
+.bigtemp,.metric .val,.day .range,.hour .temp,.section-title{color:#f2f9ff!important}
+.condition{color:#d8effb!important}.location-card{background:linear-gradient(145deg,#123d59,#0b243b)!important}
+.location-card strong{color:#f2f9ff!important}.tag{background:#0c2b3b!important;color:#b8edff!important;border:1px solid #32677a!important}
+.metric .name,.unit,.chart-status,.chart-sub,.forecast-chart-note{color:#a9bfd2!important}
+.alert{background:#102943!important;color:#edf7ff!important;border:1px solid #31516b!important}
+.alert.yellow{background:#332b18!important;border-color:#67532b!important}.alert.orange{border-color:#754a2c!important}.alert.red{border-color:#713b49!important}
+.btn{background:linear-gradient(135deg,#1676a6,#12547c)!important;color:#fff!important;border:1px solid #3d8db5!important;box-shadow:0 5px 15px #0003!important}
+.secondary-btn{background:#102b40!important;color:#d9f3ff!important;border-color:#41647c!important}
+.chart-box{background:#091b2d!important;border:1px solid #24435d!important}
+.forecast-chart-controls select{background:#0a1c2d!important;color:#eaf7ff!important;border:1px solid #31536d!important}
+.layerbar{background:#203d55!important}
+.data-note,.chart-disclaimer{background:#102a43!important;color:#dcecf7!important;border:1px solid #31516b!important}
+.section-nav,.bottom-nav{background:#071a2df2!important;border-color:#29465f!important}
+.section-nav a{background:#102a43!important;color:#d9f3ff!important;border-color:#31516b!important}
+.bottom-tab{color:#9bb0c3!important}.bottom-tab.active,.bottom-tab.active small{color:#68d5ff!important}
+footer{color:#a9bed1!important;border-top:1px solid #25445f!important}.creator{color:#8de1ff!important}
+.radar-wrap{background:#071321!important;border-color:#29465f!important}
+#radar-section .radar-foot{background:#081522!important;color:#adc4d6!important}
+.radar-frame{display:block;width:100%;height:clamp(390px,65vw,650px);border:0;background:#0b1e30}
+.radar-external{display:inline-flex;margin:14px 18px 18px}
+@media(max-width:620px){.radar-frame{height:470px}.radar-external{display:flex;justify-content:center}}
 
 </style></head>
 <body>
@@ -349,13 +292,10 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #82c
 </section>
 
 </div><div id="tab-radar" class="tab-page"><section class="radar-wrap section-anchor kms-scope" id="radar-section">
- <div class="official-radar-head"><div class="scope-mark">IQ</div><div><div class="eyebrow">سەرچاوەی فەرمیی عێراق</div><h2 class="section-title">ڕاداری کەشناسیی عێراق</h2><div class="muted">بەشی ڕادار و ئاگادارکردنەوەی فەرمی</div></div></div>
- <div class="official-radar-status"><span class="status-dot"></span><div><b>فیدی ڕاداری فەرمیی زیندوو بەردەست نییە</b><p class="muted">نەمانتوانی وێنەی ڕاداری زیندووی فەرمیی عێراق پشتڕاست بکەینەوە. بۆیە نەخشەی دەرەکی بە ناوی ڕاداری فەرمی پیشان نادرێت.</p></div></div>
- <div class="official-radar-actions">
-  <a class="btn" href="https://worldweather.wmo.int/en/country.html?countryCode=IRQ&prefix=M" target="_blank" rel="noopener">ڕێکخراوی کەشناسیی عێراق لە WMO ↗</a>
-  <a class="btn secondary-btn" href="https://www.meteoblue.com/en/country/weather/radar/iraq_iraq_99237" target="_blank" rel="noopener">نەخشەی بارانی ناوخۆیی (نافەرمی) ↗</a>
- </div>
- <div class="radar-foot"><b>ڕوونکردنەوەی گرنگ:</b> هەڵسەنگاندنی گشتیی UNDP بۆ عێراق لە ٢٠٢٤ باس لە ڕاداری دۆپلەری بەغدا دەکات کە لەو کاتەدا کارا نەبوو، و ڕاداری بەسرەش لە قۆناغی دامەزراندندا بوو. ئەمە دۆخی ئێستای ٢٠٢٦ پشتڕاست ناکاتەوە؛ تا فیدی فەرمی و زیندوو بەردەست نەبێت، KMS هیچ نەخشەیەک بە ڕاداری فەرمی ناونانێت. <a href="https://www.undp.org/sites/g/files/zskgke326/files/2024-06/institutional_survey_assessment_report_on_drought_early_warning_system_in_iraq.pdf" target="_blank" rel="noopener">ڕاپۆرتی هەڵسەنگاندنی UNDP (٢٠٢٤)</a>.</div>
+ <div class="official-radar-head"><div class="scope-mark">TWC</div><div><div class="eyebrow">THE WEATHER CHANNEL</div><h2 class="section-title">The Weather Channel Radar</h2><div class="muted">ڕاداری زیندووی The Weather Channel بۆ ناوچەی سلێمانی</div></div></div>
+ <iframe class="radar-frame" src="https://weather.com/weather/radar/interactive/l/35.56,45.44" title="The Weather Channel interactive weather radar for Sulaymaniyah" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+ <a class="btn radar-external" href="https://weather.com/weather/radar/interactive/l/35.56,45.44" target="_blank" rel="noopener noreferrer">کردنەوەی ڕاداری The Weather Channel لە پەنجەرەیەکی نوێ ↗</a>
+ <div class="radar-foot"><b>تێبینی:</b> ڕادارەکە لە ماڵپەڕی فەرمیی The Weather Channel بار دەکرێت. ئەگەر ئەو ماڵپەڕە ڕێگە بە پیشاندانی ناو iframe نەدات، دوگمەی سەرەوە بەکاربهێنە بۆ کردنەوەی ڕادارەکە ڕاستەوخۆ.</div>
 </section>
 
 </div><div id="tab-more" class="tab-page"><section class="section">
